@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이재명 정부 국정운영 5개년 계획안 분석 대시보드</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>이재명 정부 국정운영 5개년 계획안 분석</h1>
+            <p class="subtitle">210조원 대규모 투자계획 종합 분석 대시보드</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="dashboard">메인 대시보드</button>
+            <button class="nav-tab" data-tab="analysis">분야별 분석</button>
+            <button class="nav-tab" data-tab="stocks">관련주 가이드</button>
+            <button class="nav-tab" data-tab="risks">리스크 분석</button>
+        </nav>
+
+        <main class="main-content">
+            <!-- 메인 대시보드 탭 -->
+            <section id="dashboard" class="tab-content active">
+                <div class="overview-cards">
+                    <div class="card stats-card">
+                        <h3>총 투자 규모</h3>
+                        <div class="stats-value">210조원</div>
+                        <p class="stats-desc">향후 5년간 집행</p>
+                    </div>
+                    <div class="card stats-card">
+                        <h3>최대 투자 분야</h3>
+                        <div class="stats-value">민생경제</div>
+                        <p class="stats-desc">33조원 (15.7%)</p>
+                    </div>
+                    <div class="card stats-card">
+                        <h3>평균 포퓰리즘 위험도</h3>
+                        <div class="stats-value">4.0/10</div>
+                        <p class="stats-desc">중간 수준</p>
+                    </div>
+                    <div class="card stats-card">
+                        <h3>예상 증시 영향</h3>
+                        <div class="stats-value">+1.2</div>
+                        <p class="stats-desc">긍정적 전망</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts">
+                    <div class="card chart-card">
+                        <h3>분야별 투자 배분</h3>
+                        <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/2b0185096ca72520322a7d404c62ad57/070a2f1a-3865-4ed5-8ad9-83ef921a1819/3cd528eb.png" alt="분야별 투자 배분 차트" class="chart-image">
+                    </div>
+
+                    <div class="card chart-card">
+                        <h3>카테고리별 예산 현황</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="policy-summary">
+                    <div class="card">
+                        <h3>주요 정책 분야별 특징</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item economic">
+                                <h4>경제발전</h4>
+                                <p>AI 강국, 산업혁신</p>
+                                <div class="summary-stats">54조원 투입</div>
+                            </div>
+                            <div class="summary-item social">
+                                <h4>사회복지</h4>
+                                <p>복지확대, 의료안전</p>
+                                <div class="summary-stats">57조원 투입</div>
+                            </div>
+                            <div class="summary-item balanced">
+                                <h4>균형발전</h4>
+                                <p>지역발전, 민생지원</p>
+                                <div class="summary-stats">48조원 투입</div>
+                            </div>
+                            <div class="summary-item political">
+                                <h4>정치안보</h4>
+                                <p>남북평화, 행정개혁</p>
+                                <div class="summary-stats">4.5조원 투입</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 분야별 분석 탭 -->
+            <section id="analysis" class="tab-content">
+                <div class="analysis-filters">
+                    <select id="categoryFilter">
+                        <option value="">전체 분야</option>
+                        <option value="경제발전">경제발전</option>
+                        <option value="사회복지">사회복지</option>
+                        <option value="균형발전">균형발전</option>
+                        <option value="정치안보">정치안보</option>
+                    </select>
+                    <button id="sortBudget" class="btn btn--secondary">예산순 정렬</button>
+                    <button id="sortRisk" class="btn btn--secondary">위험도순 정렬</button>
+                </div>
+
+                <div id="analysisTable" class="analysis-table">
+                    <!-- 동적으로 생성될 분석 테이블 -->
+                </div>
+            </section>
+
+            <!-- 관련주 가이드 탭 -->
+            <section id="stocks" class="tab-content">
+                <div class="stocks-overview">
+                    <div class="card">
+                        <h3>업종별 투자 수혜 분석</h3>
+                        <div class="chart-container" style="position: relative; height: 350px;">
+                            <canvas id="stockChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stocks-grid" id="stocksGrid">
+                    <!-- 동적으로 생성될 관련주 정보 -->
+                </div>
+
+                <div class="portfolio-guide">
+                    <div class="card">
+                        <h3>포트폴리오 구성 가이드</h3>
+                        <div class="guide-content">
+                            <div class="guide-section">
+                                <h4>고수익 기대 섹터</h4>
+                                <ul>
+                                    <li>ICT·플랫폼 (AI 혁신 수혜)</li>
+                                    <li>반도체 (AI 인프라 확장)</li>
+                                    <li>2차전지 (에너지 전환)</li>
+                                </ul>
+                            </div>
+                            <div class="guide-section">
+                                <h4>안정적 수혜 섹터</h4>
+                                <ul>
+                                    <li>제약·바이오 (의료 투자)</li>
+                                    <li>건설 (인프라 투자)</li>
+                                    <li>신재생에너지 (탄소중립)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 리스크 분석 탭 -->
+            <section id="risks" class="tab-content">
+                <div class="risk-overview">
+                    <div class="card">
+                        <h3>포퓰리즘 위험도 vs 예산 규모</h3>
+                        <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/2b0185096ca72520322a7d404c62ad57/3a5a87c5-83ad-4e3b-9de6-648b96065dff/343d14be.png" alt="리스크 분석 차트" class="chart-image">
+                    </div>
+                </div>
+
+                <div class="risk-analysis">
+                    <div class="risk-cards">
+                        <div class="card risk-card high-risk">
+                            <h4>고위험 정책 (7점 이상)</h4>
+                            <div class="risk-items">
+                                <div class="risk-item">
+                                    <span>민생경제 활력</span>
+                                    <span class="risk-score">7점</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span>인구위기 극복</span>
+                                    <span class="risk-score">7점</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card risk-card medium-risk">
+                            <h4>중간위험 정책 (4-6점)</h4>
+                            <div class="risk-items">
+                                <div class="risk-item">
+                                    <span>복지 확대</span>
+                                    <span class="risk-score">6점</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span>자치분권</span>
+                                    <span class="risk-score">6점</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span>공무원 처우개선</span>
+                                    <span class="risk-score">5점</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span>남북평화</span>
+                                    <span class="risk-score">4점</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card risk-card low-risk">
+                            <h4>저위험 정책 (3점 이하)</h4>
+                            <div class="risk-items">
+                                <div class="risk-item">
+                                    <span>지역의료·안전</span>
+                                    <span class="risk-score">2점</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span>AI 3대 강국</span>
+                                    <span class="risk-score">1점</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span>산업 르네상스</span>
+                                    <span class="risk-score">1점</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span>기후위기 대응</span>
+                                    <span class="risk-score">1점</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="implementation-analysis">
+                    <div class="card">
+                        <h3>정치적 실현 가능성 평가</h3>
+                        <div class="implementation-grid">
+                            <div class="impl-item high-feasible">
+                                <h4>실현 가능성 높음</h4>
+                                <p>기술·산업 투자, 인프라 구축 등 경제성장 정책</p>
+                                <div class="feasibility-score">85%</div>
+                            </div>
+                            <div class="impl-item medium-feasible">
+                                <h4>실현 가능성 중간</h4>
+                                <p>복지 확대, 지역 균형발전 등 사회정책</p>
+                                <div class="feasibility-score">65%</div>
+                            </div>
+                            <div class="impl-item low-feasible">
+                                <h4>실현 가능성 낮음</h4>
+                                <p>남북 관계, 정치 개혁 등 정치적 합의 필요</p>
+                                <div class="feasibility-score">45%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 이재명 정부 국정운영 5개년 계획안 분석 대시보드</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
